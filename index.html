@@ -43,6 +43,32 @@ td input,td select{width:100%;font:inherit;padding:5px 8px;border-radius:8px;bor
 .sm{padding:4px 9px;font-size:14px}
 .rec{color:var(--ac);font-weight:700}
 .pill{display:inline-block;color:#15181d;font-size:13px;font-weight:700;padding:1px 9px;border-radius:99px}
+/* Requested refinements: home layout, centered rest modal and quick-fill actions */
+body:before{width:100%;text-align:center;padding:22px 4px 10px;font-size:21px;letter-spacing:2.2px}
+.home-hero{text-align:center;padding:22px 8px 10px}
+.home-mark{font-size:30px;font-weight:900;letter-spacing:1.6px;color:#f5f7f9}
+.home-mark span{color:var(--ac)}
+.home-date{margin-top:8px;text-transform:capitalize;font-size:13px}
+.home-day{font-size:29px;font-weight:900;letter-spacing:1.4px;margin-top:18px}
+.home-subtitle{font-size:13px;margin-top:2px}
+.home-days{justify-content:center;margin:17px 0 16px}
+.home-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:8px 0 18px}
+.home-group{position:relative;min-height:105px;padding:16px 13px 13px 17px;background:linear-gradient(145deg,#1c2530,#141a22);border:1px solid #303b49;border-radius:17px;display:flex;flex-direction:column;justify-content:center;gap:8px;overflow:hidden}
+.home-group:before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 5px 5px 0;background:var(--group-color,var(--ac))}
+.home-group-name .pill{font-size:13px;padding:5px 11px}
+.home-group-count{font-size:13px;color:#aab4c0;line-height:1.3}
+.home-custom{grid-column:1/-1}
+.home-start{display:flex;align-items:center;justify-content:center;gap:12px}
+.home-start span{font-size:21px}
+.home-footnote{text-align:center;margin:13px 6px 0;font-size:12px}
+.quick-fill{padding:7px 9px;font-size:12px;white-space:nowrap}
+.quick-best{background:rgba(166,240,75,.13);border-color:rgba(166,240,75,.48);color:var(--ac)}
+.rest-overlay{padding:calc(env(safe-area-inset-top,0px) + 12px) 16px calc(env(safe-area-inset-bottom,0px) + 12px);align-items:center;justify-content:center}
+.rest-panel{width:min(100%,360px);max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 32px);overflow:auto;padding:25px 20px 22px}
+.rest-overlay .rest-clock{font-size:clamp(64px,18vw,104px);line-height:1;margin:15px 0 22px}
+.rest-overlay button{min-width:0;width:100%;max-width:240px;padding:12px 18px}
+@media(max-width:380px){.home-group{min-height:96px;padding:13px 10px 12px 14px}.home-group-name .pill{font-size:12px}.quick-fill{font-size:11px;padding:6px 7px}}
+
 </style>
 <style id="visual-refresh">
 /* Visual refresh: dark gym interface with lime accents */
@@ -159,11 +185,11 @@ function render(){nav();const a=$("#app");if(S.active)keepScreenOn();
  if(mem)a.insertAdjacentHTML("afterbegin",'<p class="rec">Ojo: este navegador no deja guardar datos. Lo que cargues se pierde al cerrar.</p>')}
 
 function home(){const[n,g]=DAYS[day];
- return `<h1>Gym Tracker</h1><p>${dstr(Date.now())}</p>
- <div class="chips">${Object.keys(DAYS).map(d=>`<button class="chip ${String(d)===String(day)?"on":""}" data-a="day" data-v="${d}">${d==="p"?"Personalizar":DAYS[d][0]}</button>`).join("")}</div>
- <div class="card"><h2 style="margin-top:0">${n}</h2>${day==="p"?"<p>Elegí los ejercicios que quieras, de cualquier grupo y en la cantidad que quieras.</p>":Object.entries(g).map(([k,v])=>`<p>${pill(k)} ${v?v+" ejercicios":"los que quieras"}</p>`).join("")}</div>
- <button class="pri" data-a="startsel">Elegir ejercicios</button>
- <p style="margin-top:12px">Para sábado, domingo o cualquier día distinto, usá Personalizar.</p>`}
+ return `<section class="home-hero"><div class="home-mark">GYM <span>TRACKER</span></div><p class="home-date">${dstr(Date.now())}</p><div class="home-day">${n.toUpperCase()}</div><p class="home-subtitle">Tu entrenamiento de hoy</p></section>
+ <div class="chips home-days">${Object.keys(DAYS).map(d=>`<button class="chip ${String(d)===String(day)?"on":""}" data-a="day" data-v="${d}">${d==="p"?"Personalizar":DAYS[d][0]}</button>`).join("")}</div>
+ <section class="home-groups">${day==="p"?`<div class="home-group home-custom"><div class="home-group-name">Entrenamiento libre</div><div class="home-group-count">Elegí los ejercicios que quieras, de cualquier grupo.</div></div>`:Object.entries(g).map(([k,v])=>`<div class="home-group" style="--group-color:${gc(k)}"><div class="home-group-name">${pill(k)}</div><div class="home-group-count">${v?v+" ejercicios para elegir":"A elección"}</div></div>`).join("")}</section>
+ <button class="pri home-start" data-a="startsel">Elegir ejercicios <span>→</span></button>
+ <p class="home-footnote">Para sábado, domingo o cualquier día distinto, usá Personalizar.</p>`}
 
 function select(){const g=DAYS[day][1],d=S.draft;
  const ok=Object.keys(g).every(k=>!g[k]||(d[k]||[]).length===g[k])&&Object.keys(g).some(k=>(d[k]||[]).length>0);
@@ -181,7 +207,7 @@ function workout(){const a=S.active,done=a.exercises.filter(e=>e.sets.some(s=>nu
  return `<div class="bar"><div class="row"><button class="sm" data-a="wback">‹ Atrás</button><div class="time" id="tm">${fmt(elapsed(a))}</div><div style="flex:1"></div>
  <button class="sm" data-a="pause">${a.resumedAt?"Pausar":"Seguir"}</button><button class="sm" data-a="finish">Finalizar</button></div>
  <p>${done}/${a.exercises.length} ejercicios · ${a.name}</p>${restRow()}${fpanel()}</div>`+a.exercises.map((e,i)=>{const L=lastOf(e.name),B=bestOf(e.name),ok=e.sets.some(s=>num(s.kg)&&num(s.reps));
- return (i===0||a.exercises[i-1].group!==e.group?`<h2>${pill(e.group)}</h2>`:"")+`<div class="card" style="border-left:5px solid ${gc(e.group)};${ok?"border-top-color:var(--ok);border-right-color:var(--ok);border-bottom-color:var(--ok)":""}"><div class="row"><b style="font-size:17px;flex:1">${ok?"✓ ":""}${esc(e.name)}</b>${L?`<button class="sm" data-a="uselast" data-i="${i}">Usar última</button>`:""}<button class="sm" data-a="emenu" data-i="${i}" aria-label="Opciones del ejercicio">⋯</button></div>${epanel(i)}
+ return (i===0||a.exercises[i-1].group!==e.group?`<h2>${pill(e.group)}</h2>`:"")+`<div class="card" style="border-left:5px solid ${gc(e.group)};${ok?"border-top-color:var(--ok);border-right-color:var(--ok);border-bottom-color:var(--ok)":""}"><div class="row"><b style="font-size:17px;flex:1">${ok?"✓ ":""}${esc(e.name)}</b>${L?`<button class="sm quick-fill" data-a="uselast" data-i="${i}">Usar última</button>`:""}${B?`<button class="sm quick-fill quick-best" data-a="usebest" data-i="${i}">Usar mejor</button>`:""}<button class="sm" data-a="emenu" data-i="${i}" aria-label="Opciones del ejercicio">⋯</button></div>${epanel(i)}
  <p>${L?`<span class="rec">Última (${dstr(L.date)}):</span> ${setsTxt(L.sets)} · ${nf(L.sets.reduce((x,s)=>x+num(s.kg)*num(s.reps),0))} kg`:"Primera vez"}${B?` · Mejor: <span class="rec">${B.kg}×${B.reps}</span>`:""}</p>${L&&L.note?`<p>Nota anterior: ${esc(L.note)}</p>`:""}<div id="pg${i}" class="rec" style="font-size:14px">${prog(e)}</div>
  <table><tr><th>Serie</th><th>Kg</th><th>Reps</th></tr>${e.sets.map((s,j)=>`<tr><td>${j+1}</td><td><input inputmode="decimal" data-a="inp" data-i="${i}" data-j="${j}" data-f="kg" value="${esc(s.kg)}" placeholder="${L&&L.sets[j]?num(L.sets[j].kg):"kg"}"></td><td class="rep-cell"><div class="rep-control"><button type="button" class="rep-step" data-a="repstep" data-i="${i}" data-j="${j}" data-d="-1" aria-label="Restar una repetición">−</button><input class="rep-input" inputmode="numeric" data-a="inp" data-i="${i}" data-j="${j}" data-f="reps" value="${esc(s.reps)}" aria-label="Repeticiones de la serie ${j+1}"><button type="button" class="rep-step" data-a="repstep" data-i="${i}" data-j="${j}" data-d="1" aria-label="Sumar una repetición">+</button></div></td></tr>`).join("")}</table>
  <div class="row" style="margin-top:4px"><button class="sm" data-a="ds" data-i="${i}">− Serie</button><button class="sm" data-a="as" data-i="${i}">+ Serie</button><input data-a="note" data-i="${i}" value="${esc(e.note||"")}" placeholder="Nota (opcional)" style="flex:1;min-width:0;font:inherit;font-size:14px;padding:4px 8px;border-radius:8px;border:1px solid var(--ln);background:var(--bg);color:var(--tx)"></div></div>`}).join("")+apanel()+(cf==="discard"?`<p>¿Descartar y perder lo cargado?</p><div class="row"><button style="flex:1" data-a="discardyes">Sí, descartar</button><button style="flex:1" data-a="cfno">No</button></div>`:`<button style="width:100%" data-a="discard">Descartar entrenamiento</button>`)}
@@ -209,6 +235,7 @@ document.addEventListener("click",ev=>{const t=ev.target.closest("[data-a]");if(
  else if(a==="imp"){restoreBackup($("#bk").value);return}
  else if(a==="repstep"){const s=S.active.exercises[+D.i].sets[+D.j];s.reps=String(Math.max(0,(parseInt(s.reps,10)||0)+(+D.d)));s.rt=true;save();render()}
  else if(a==="uselast"){const e=S.active.exercises[+D.i],L=lastOf(e.name);if(L)e.sets=L.sets.map(x=>({kg:String(num(x.kg)),reps:String(num(x.reps)),rt:true}));save()}
+ else if(a==="usebest"){const e=S.active.exercises[+D.i],B=bestOf(e.name);if(B)e.sets=e.sets.map(()=>({kg:String(B.kg),reps:String(B.reps),rt:true}));save()}
  else if(a==="rst"){if(+D.v){restDuration=+D.v;rest=Date.now()+restDuration*1000;lastBeep=0;primeAudio();}else{rest=null;lastBeep=0;}}
  else if(a==="reststart"){rest=Date.now()+restDuration*1000;lastBeep=0;primeAudio();try{keepScreenOn()}catch(e){}}
  else if(a==="rex")rex=D.n;
