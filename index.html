@@ -44,6 +44,58 @@ td input,td select{width:100%;font:inherit;padding:5px 8px;border-radius:8px;bor
 .rec{color:var(--ac);font-weight:700}
 .pill{display:inline-block;color:#15181d;font-size:13px;font-weight:700;padding:1px 9px;border-radius:99px}
 </style>
+<style id="visual-refresh">
+/* Visual refresh: dark gym interface with lime accents */
+:root{
+ --bg:#0b0e13;--sf:#171c24;--tx:#f4f6f8;--mu:#a0a9b5;--ln:#2b3441;
+ --ac:#a6f04b;--on:#10150b;--ok:#8de05a;color-scheme:dark;
+}
+:root[data-theme="dark"]{--bg:#0b0e13;--sf:#171c24;--tx:#f4f6f8;--mu:#a0a9b5;--ln:#2b3441;--ac:#a6f04b;--on:#10150b;--ok:#8de05a}
+html,body{background:var(--bg);color:var(--tx);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:15px;letter-spacing:0}
+body{max-width:560px;padding:0 14px calc(92px + env(safe-area-inset-bottom,0px));background:radial-gradient(ellipse at 50% -18%,#202a35 0%,var(--bg) 48%) fixed}
+body:before{content:"▰  GYM TRACKER";display:block;padding:18px 4px 13px;color:#f5f7f9;font-size:19px;font-weight:850;letter-spacing:1.5px}
+body:before:first-letter{color:var(--ac)}
+h1{font-size:27px;line-height:1.15;margin:12px 0 5px;font-weight:800;letter-spacing:-.7px}
+h2{font-size:18px;margin:17px 0 8px;font-weight:800;letter-spacing:.1px}
+p{color:var(--mu);font-size:13px;line-height:1.45}
+button{background:#202631;color:var(--tx);border:1px solid #35404e;border-radius:12px;padding:9px 13px;font-weight:650;transition:background .15s,border-color .15s,transform .15s}
+button:active{transform:scale(.98)}
+button:disabled{opacity:.35}
+.pri{background:var(--ac);color:#11170c;border:0;border-radius:14px;padding:15px 16px;font-size:16px;font-weight:850;letter-spacing:.1px;box-shadow:0 7px 24px rgba(166,240,75,.14)}
+.row{gap:9px}
+.chips{gap:7px;margin:13px 0}
+.chip{background:#171d26;border-color:#303a47;border-radius:999px;padding:9px 13px;font-size:13px}
+.chip.on{background:var(--ac);border-color:var(--ac);color:#10150b}
+.card{background:linear-gradient(145deg,#1b222c,#151a22);border:1px solid #2b3542;border-radius:17px;padding:13px 14px;margin:10px 0;box-shadow:0 8px 24px rgba(0,0,0,.16)}
+.opt{padding:10px 5px;border-bottom-color:#2b3440}
+.opt input{accent-color:var(--ac)}
+.cnt{color:#b4bdc8}
+.cnt.full{color:var(--ac)}
+.tag{color:#a0a9b5}
+.bar{top:0;background:rgba(11,14,19,.94);border-bottom:1px solid #2b3441;padding:8px 0 11px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.time{font-size:27px;font-weight:850;color:var(--ac);letter-spacing:.3px}
+.nav{background:rgba(20,25,33,.97);border-top:1px solid #303a47;padding-top:5px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.nav button{background:transparent;color:#929daa;font-size:12px;font-weight:650;padding:11px 3px calc(12px + env(safe-area-inset-bottom,0px));border-radius:0}
+.nav button.on{color:var(--ac);font-weight:850;position:relative}
+.nav button.on:before{content:"";position:absolute;top:0;left:25%;right:25%;height:3px;border-radius:4px;background:var(--ac)}
+.sm{border-radius:10px;padding:7px 10px;font-size:13px}
+.rec{color:var(--ac);font-weight:750}
+.pill{color:#10150b;font-size:11px;font-weight:850;letter-spacing:.25px;padding:4px 10px;border-radius:999px}
+table{margin-top:8px;border-spacing:0 4px}
+th{color:#8994a2;font-size:11px;text-transform:uppercase;letter-spacing:.7px;padding-bottom:4px}
+td{padding:3px 4px 3px 0}
+td input,td select{background:#0e131a;border:1px solid #35404d;border-radius:10px;padding:8px;color:#f4f6f8;min-height:38px}
+.rep-control{gap:5px}
+.rep-control input.rep-input{background:#0e131a;border:1px solid #394554;border-radius:10px;width:42px;font-size:15px;font-weight:750;padding:7px 1px}
+.rep-step{background:#252e39;border:1px solid #3a4655;width:29px;height:34px;flex-basis:29px;border-radius:10px;color:var(--ac);font-size:20px}
+input:not([type=checkbox]){accent-color:var(--ac)}
+input:focus,select:focus{border-color:var(--ac)!important;outline:none}
+.rest-overlay{background:rgba(3,6,9,.76);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+.rest-panel{background:linear-gradient(150deg,#202a32,#121820);border:1px solid #526b3a;border-radius:28px;padding:34px 22px 26px;box-shadow:0 24px 80px rgba(0,0,0,.55)}
+.rest-overlay .rest-caption{color:var(--ac);font-weight:850;letter-spacing:2px}
+.rest-overlay .rest-clock{color:#f5f8f2;text-shadow:0 0 30px rgba(166,240,75,.15);font-size:clamp(82px,23vw,128px);font-weight:850}
+.rest-overlay button{background:#29333e;border-color:#465363;border-radius:13px;color:#f5f7f9;font-weight:750}
+</style>
 </head>
 <body>
 <div id="app"></div>
