@@ -181,10 +181,11 @@ const fs=s=>nf(num(s.kg)*10)/10===0?"":(num(s.kg)+" kg × "+num(s.reps));
 function setsTxt(ss){return ss.map(s=>num(s.kg)+"×"+num(s.reps)).join(" / ")}
 
 function nav(){const t=[["home","Hoy"],["hist","Historial"],["rec","Récords"],["lib","Ejercicios"],["data","Copia"]];$("#nav").innerHTML=t.map(([k,l])=>`<button data-a="nav" data-v="${k}" class="${view===k?"on":""}">${l}</button>`).join("")}
-function render(){nav();const a=$("#app");if(S.active)keepScreenOn();
+function render(){document.querySelector("body > .rest-overlay")?.remove();nav();const a=$("#app");if(S.active)keepScreenOn();
  if(view==="home")a.innerHTML=S.active?workout():step==="select"?select():step==="order"?order():home();
  else if(view==="hist")a.innerHTML=hist();else if(view==="data")a.innerHTML=data();else if(view==="lib")a.innerHTML=library();else a.innerHTML=records();
- if(mem)a.insertAdjacentHTML("afterbegin",'<p class="rec">Ojo: este navegador no deja guardar datos. Lo que cargues se pierde al cerrar.</p>')}
+ if(mem)a.insertAdjacentHTML("afterbegin",'<p class="rec">Ojo: este navegador no deja guardar datos. Lo que cargues se pierde al cerrar.</p>');
+ const overlay=a.querySelector(".rest-overlay");if(overlay)document.body.appendChild(overlay)}
 
 function home(){const[n,g]=DAYS[day];
  return `<section class="home-hero"><div class="home-mark">GYM <span>TRACKER</span></div><p class="home-date">${dstr(Date.now())}</p><div class="home-day">${n.toUpperCase()}</div><p class="home-subtitle">Tu entrenamiento de hoy</p></section>
